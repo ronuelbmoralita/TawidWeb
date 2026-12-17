@@ -3,16 +3,18 @@
    ============================================================ */
 
 // ── Image imports ──────────────────────────────────────────
-import imgHome from '../assets/imgHome.png'
-import imgNotification from '../assets/imgNotification.png'
-import imgDeparture from '../assets/imgDeparture.png'
-import imgSea from '../assets/imgSea.png'
+import imgHome from '../assets/passenger/imgHome.png'
+import imgNotification from '../assets/passenger/imgNotification.png'
+import imgDeparture from '../assets/passenger/imgDeparture.png'
+import imgSea from '../assets/passenger/imgSea.png'
 
-// Kung may iba pang screenshots sa assets:
-// import scheduleImg from '../assets/schedule.png'
-// import seaConditionsImg from '../assets/sea-conditions.png'
-// import portUpdatesImg from '../assets/port-updates.png'
-// import remindersImg from '../assets/reminders.png'
+// LGU / staff screenshots
+import imgHomeLGU from '../assets/lgu/imgHomeLGU.png'
+import imgRouteTrips from '../assets/lgu/imgRouteTrips.png'
+import imgUsers from '../assets/lgu/imgUsers.png'
+import imgVessels from '../assets/lgu/imgVessels.png'
+import imgNotificationLgu from '../assets/lgu/imgNotificationLgu.png'
+import imgSuspend from '../assets/lgu/imgSuspend.png'
 
 // ── Types ──────────────────────────────────────────────────
 export type Feature = {
@@ -22,13 +24,11 @@ export type Feature = {
     img: string
 }
 
-export type LguStatus = 'ready' | 'soon'
-
 export type LguFeature = {
     icon: string
     title: string
     desc: string
-    status: LguStatus
+    img: string
 }
 
 export type RoadmapStatus = 'live' | 'soon' | 'later'
@@ -71,7 +71,7 @@ export const FEATURES: readonly Feature[] = [
     {
         icon: 'fa-bell',
         title: 'Never miss your boat',
-        desc: 'Reminder 30 minutes before departure so you never miss your sailing.',
+        desc: 'Get an automatic reminder 30 minutes before departure so you never miss your sailing.',
         img: imgDeparture
     }
 ] as const
@@ -79,40 +79,40 @@ export const FEATURES: readonly Feature[] = [
 // ── LGU Partnership section ────────────────────────────────
 export const LGU_FEATURES: readonly LguFeature[] = [
     {
-        icon: 'fa-calendar-alt',
-        title: 'Trip Management',
-        desc: 'Post schedules and status changes in seconds.',
-        status: 'ready'
+        icon: 'fa-chart-simple',
+        title: 'Your Port at a Glance',
+        desc: "See today's trips, vessels, and port activity the moment your staff logs in.",
+        img: imgHomeLGU
     },
     {
-        icon: 'fa-water',
-        title: 'Automatic Sea Advisory',
-        desc: 'Marine weather and wave height data built in. No manual posting needed.',
-        status: 'ready'
+        icon: 'fa-route',
+        title: 'Trip Management Made Simple',
+        desc: 'Manage registered routes and organize ferry trips. Port staff can update trip schedules and sailing status from one dashboard.',
+        img: imgRouteTrips
+    },
+    {
+        icon: 'fa-ship',
+        title: 'Vessel Information, Organized',
+        desc: 'Manage registered vessels and their details in one place, so every boat is ready to assign to a trip.',
+        img: imgVessels
     },
     {
         icon: 'fa-users',
-        title: 'Passenger Info System',
-        desc: 'Accurate live updates for travelers.',
-        status: 'ready'
+        title: 'User Directory',
+        desc: 'Keep track of every registered user in one centralized, organized directory.',
+        img: imgUsers
     },
     {
-        icon: 'fa-map-marked-alt',
-        title: 'Route Directory',
-        desc: 'Manage all registered routes.',
-        status: 'ready'
+        icon: 'fa-bell',
+        title: 'Trip Notifications',
+        desc: 'Passengers receive notifications for important trip changes, such as cancellations, trip resumptions, status changes, and updated departure schedules. Important information reaches them faster, so they can adjust their travel plans.',
+        img: imgNotificationLgu // TODO: palitan ng notifications screenshot
     },
     {
-        icon: 'fa-qrcode',
-        title: 'Free QR Scanner',
-        desc: 'Free scanner app for port staff.',
-        status: 'soon'
-    },
-    {
-        icon: 'fa-chart-pie',
-        title: 'Unified Dashboard',
-        desc: 'Cash + cashless in one view.',
-        status: 'soon'
+        icon: 'fa-water',
+        title: 'Suspend Operations',
+        desc: 'Suspend operations across your entire port or a specific route with just one click. Nearby Tawid users will automatically receive notifications, keeping passengers informed when trips are affected.',
+        img: imgSuspend // TODO: palitan ng sea advisory screenshot
     }
 ] as const
 
@@ -154,7 +154,7 @@ export const ROADMAP: readonly RoadmapPhase[] = [
             'Online seat booking',
             'Cashless payment (GCash / Maya)',
             'Digital receipt',
-            'QR code scanner for conductor'
+            'QR code scanning for port operations'
         ]
     },
     {

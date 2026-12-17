@@ -12,6 +12,7 @@
   .wave-bg svg,
   .timeline-card,
   .page-enter,
+  .partner-cta__btn,
   .timeline-item--soon .timeline-dot {
     animation: none !important;
   }
@@ -234,6 +235,10 @@
     left: auto;
     right: 12px;
   }
+
+  /* Partner CTA */
+  .partner-cta { padding: 40px 20px; gap: 20px; }
+  .partner-cta__btn { width: 100%; justify-content: center; padding: 16px 24px; }
 
   .about { flex-direction: column; text-align: center; gap: 24px; }
   .about-text { text-align: left; }

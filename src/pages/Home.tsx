@@ -20,89 +20,89 @@ function SectionHead({ title, sub }: { title: string; sub?: string }) {
 
 export default function Home() {
   useEffect(() => {
-  // ── Observer for fade-up panels ────────────────────────
-  const panelObs = new IntersectionObserver(
-    es => es.forEach(e => e.isIntersecting && e.target.classList.add('show')),
-    { threshold: 0.1 }
-  )
-  document.querySelectorAll('.fade-up').forEach(el => panelObs.observe(el))
+    // ── Observer for fade-up panels ────────────────────────
+    const panelObs = new IntersectionObserver(
+      es => es.forEach(e => e.isIntersecting && e.target.classList.add('show')),
+      { threshold: 0.1 }
+    )
+    document.querySelectorAll('.fade-up').forEach(el => panelObs.observe(el))
 
-  // ── Measure marker positions para sa track line ────────
-  const measureTrack = () => {
-    const timeline = document.querySelector('.timeline') as HTMLElement
-    const track = document.querySelector('.timeline__track') as HTMLElement
-    const firstDot = document.querySelector('.timeline-item--live .timeline-marker') as HTMLElement
-    const lastDot = document.querySelector('.timeline-item--later .timeline-marker') as HTMLElement
+    // ── Measure marker positions para sa track line ────────
+    const measureTrack = () => {
+      const timeline = document.querySelector('.timeline') as HTMLElement
+      const track = document.querySelector('.timeline__track') as HTMLElement
+      const firstDot = document.querySelector('.timeline-item--live .timeline-marker') as HTMLElement
+      const lastDot = document.querySelector('.timeline-item--later .timeline-marker') as HTMLElement
 
-    if (!timeline || !track || !firstDot || !lastDot) return
+      if (!timeline || !track || !firstDot || !lastDot) return
 
-    const timelineRect = timeline.getBoundingClientRect()
-    const firstDotRect = firstDot.getBoundingClientRect()
-    const lastDotRect = lastDot.getBoundingClientRect()
+      const timelineRect = timeline.getBoundingClientRect()
+      const firstDotRect = firstDot.getBoundingClientRect()
+      const lastDotRect = lastDot.getBoundingClientRect()
 
-    const topOffset = firstDotRect.top + firstDotRect.height / 2 - timelineRect.top
-    const bottomOffset = timelineRect.bottom - (lastDotRect.top + lastDotRect.height / 2)
+      const topOffset = firstDotRect.top + firstDotRect.height / 2 - timelineRect.top
+      const bottomOffset = timelineRect.bottom - (lastDotRect.top + lastDotRect.height / 2)
 
-    track.style.top = `${topOffset}px`
-    track.style.bottom = `${bottomOffset}px`
-  }
+      track.style.top = `${topOffset}px`
+      track.style.bottom = `${bottomOffset}px`
+    }
 
-  // ── Scroll-driven progress: line fill + item reveal ────
-  const updateProgress = () => {
-    const track = document.querySelector('.timeline__track') as HTMLElement
-    const fill = document.querySelector('.timeline__track-fill') as HTMLElement
-    if (!track || !fill) return
+    // ── Scroll-driven progress: line fill + item reveal ────
+    const updateProgress = () => {
+      const track = document.querySelector('.timeline__track') as HTMLElement
+      const fill = document.querySelector('.timeline__track-fill') as HTMLElement
+      if (!track || !fill) return
 
-    // Imaginary line sa viewport. Pag naabot ito ng dot, lalabas na siya.
-    const triggerY = window.innerHeight * 0.65
+      // Imaginary line sa viewport. Pag naabot ito ng dot, lalabas na siya.
+      const triggerY = window.innerHeight * 0.65
 
-    const rect = track.getBoundingClientRect()
-    const progress = Math.min(Math.max((triggerY - rect.top) / rect.height, 0), 1)
-    fill.style.height = `${progress * 100}%`
+      const rect = track.getBoundingClientRect()
+      const progress = Math.min(Math.max((triggerY - rect.top) / rect.height, 0), 1)
+      fill.style.height = `${progress * 100}%`
 
-    document.querySelectorAll('.timeline-item').forEach((item, i) => {
-      if (item.classList.contains('is-visible')) return
+      document.querySelectorAll('.timeline-item').forEach((item, i) => {
+        if (item.classList.contains('is-visible')) return
 
-      // Una (Now): lalabas agad pag pumasok ang timeline sa screen
-      if (i === 0) {
-        if (item.getBoundingClientRect().top <= window.innerHeight * 0.9) {
-          item.classList.add('is-visible')
+        // Una (Now): lalabas agad pag pumasok ang timeline sa screen
+        if (i === 0) {
+          if (item.getBoundingClientRect().top <= window.innerHeight * 0.9) {
+            item.classList.add('is-visible')
+          }
+          return
         }
-        return
-      }
 
-      const marker = item.querySelector('.timeline-marker') as HTMLElement
-      const r = marker.getBoundingClientRect()
-      if (r.top + r.height / 2 <= triggerY) item.classList.add('is-visible')
-    })
-  }
+        const marker = item.querySelector('.timeline-marker') as HTMLElement
+        const r = marker.getBoundingClientRect()
+        if (r.top + r.height / 2 <= triggerY) item.classList.add('is-visible')
+      })
+    }
 
-  let ticking = false
-  const onScroll = () => {
-    if (ticking) return
-    ticking = true
-    requestAnimationFrame(() => {
+    let ticking = false
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        updateProgress()
+        ticking = false
+      })
+    }
+
+    const onResize = () => {
+      measureTrack()
       updateProgress()
-      ticking = false
-    })
-  }
+    }
 
-  const onResize = () => {
     measureTrack()
     updateProgress()
-  }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize)
 
-  measureTrack()
-  updateProgress()
-  window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', onResize)
-
-  return () => {
-    panelObs.disconnect()
-    window.removeEventListener('scroll', onScroll)
-    window.removeEventListener('resize', onResize)
-  }
-}, [])
+    return () => {
+      panelObs.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [])
 
   const scrollTo = (id: string) => document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
 
@@ -213,7 +213,7 @@ export default function Home() {
             <div className="panel fade-up">
               <SectionHead
                 title="LGU Partnership"
-                sub="No complex procurement. Once activated with Tawid, we will assign authorized staff from your port to start posting schedules right away."
+                sub="A dedicated platform for your authorized port staff to run daily port operations."
               />
 
               <div className="free-banner">
@@ -223,27 +223,48 @@ export default function Home() {
                 <p className="free-banner__sub">No setup fees. No monthly fees. Post schedules right away.</p>
               </div>
 
-              <div className="grid-3">
-                {LGU_FEATURES.map(f => (
-                  <div className="item" key={f.title}>
-                    <div className="item-header">
-                      <i className={`fas ${f.icon} item-icon`} aria-hidden="true"></i>
-                      <span className={`status-pill status-pill--${f.status}`}>
-                        {f.status === 'ready' ? 'Ready to use' : 'Coming soon'}
-                      </span>
+              <div className="features-list">
+                {LGU_FEATURES.map((f, i) => (
+                  <div
+                    className={`feature-row feature-row--lgu ${i % 2 === 1 ? 'feature-row--reverse' : ''}`}
+                    key={f.title}
+                  >
+                    <span className="feature-row__watermark" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+
+                    <div className="feature-row__text">
+                      <div className="feature-row__icon">
+                        <i className={`fas ${f.icon}`} aria-hidden="true"></i>
+                      </div>
+                      <h3 className="feature-row__title">{f.title}</h3>
+                      <p className="feature-row__desc">{f.desc}</p>
                     </div>
-                    <h3>{f.title}</h3>
-                    <p>{f.desc}</p>
+
+                    <div className="feature-row__visual">
+                      <img
+                        src={f.img}
+                        alt={`${f.title} screenshot`}
+                        loading="lazy"
+                        decoding="async"
+                        className="feature-row__img"
+                      />
+                    </div>
                   </div>
                 ))}
               </div>
 
-              <p className="partnership-cta">
-                Ready to partner?{' '}
-                <button type="button" className="link-btn" onClick={() => scrollTo('#contacts')}>
-                  Contact us
+              <div className="partner-cta">
+                <div className="partner-cta__text">
+                  <h3 className="partner-cta__title">Ready to bring Tawid to your port?</h3>
+                  <p className="partner-cta__sub">
+                    Message us and we will help your port staff get started.
+                  </p>
+                </div>
+                <button type="button" className="partner-cta__btn" onClick={() => scrollTo('#contacts')}>
+                  Contact us <i className="fas fa-arrow-right" aria-hidden="true"></i>
                 </button>
-              </p>
+              </div>
             </div>
           </div>
         </section>
